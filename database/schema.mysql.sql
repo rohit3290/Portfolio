@@ -1,0 +1,49 @@
+-- MySQL Schema for Rohit's 3D Full-Stack Personal Portfolio
+CREATE DATABASE IF NOT EXISTS rohit_portfolio CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE rohit_portfolio;
+
+CREATE TABLE IF NOT EXISTS profile (
+  id INT PRIMARY KEY DEFAULT 1,
+  data JSON NOT NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS projects (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(120) NOT NULL,
+  tagline VARCHAR(200) DEFAULT '',
+  description TEXT,
+  category VARCHAR(40) DEFAULT 'Full-Stack',
+  tech_stack JSON,
+  live_url VARCHAR(400) DEFAULT '',
+  repo_url VARCHAR(400) DEFAULT '',
+  accent_color VARCHAR(20) DEFAULT '#00f5d4',
+  art_variant VARCHAR(20) DEFAULT 'orbital',
+  metrics VARCHAR(80) DEFAULT '',
+  highlights JSON,
+  featured TINYINT(1) DEFAULT 0,
+  year VARCHAR(10) DEFAULT '2026',
+  sort_order INT DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS skills (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(60) NOT NULL,
+  category VARCHAR(40) DEFAULT 'Frontend',
+  level INT DEFAULT 80,
+  color VARCHAR(20) DEFAULT '#00f5d4',
+  sort_order INT DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(160) NOT NULL,
+  subject VARCHAR(160) DEFAULT 'Portfolio Inquiry',
+  message TEXT NOT NULL,
+  is_read TINYINT(1) DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

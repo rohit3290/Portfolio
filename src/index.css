@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-hex: #eaf4ea;
+  --bg-rgb: 234 244 234;
+  --surface-hex: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.74);
+  --text-hex: #0c2618;
+  --text-muted: #2d4e3b;
+  --border-color: rgba(21, 128, 61, 0.16);
+  --accent-rgb: 21 128 61;
+  --accent2-rgb: 180 83 9;
+  --accent-hex: #15803d;
+  --accent2-hex: #b45309;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-hex);
+  color: var(--text-hex);
+  scroll-behavior: smooth;
+  transition: background-color 0.45s ease, color 0.35s ease;
+}
+
+body {
+  background-color: var(--bg-hex);
+  color: var(--text-hex);
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  transition: background-color 0.45s ease, color 0.35s ease;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-hex);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-rgb) / 0.38);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-rgb) / 0.72);
+}
+
+/* Subtle film grain overlay */
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Architectural glass surface (adapts to every theme!) */
+.glass-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 24px 80px -24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: background-color 0.4s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+html[data-mode="light"] .glass-panel {
+  background: rgba(255, 255, 255, 0.74);
+  box-shadow: 0 22px 60px -22px rgba(12, 38, 24, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+html[data-mode="light"] .bg-white\/18 {
+  background-color: rgba(21, 128, 61, 0.14) !important;
+}
+
+html[data-mode="light"] footer.bg-black\/40 {
+  background-color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html[data-mode="light"] .text-white {
+  color: #0b2617 !important;
+}
+html[data-mode="light"] .text-slate-100,
+html[data-mode="light"] .text-slate-200 {
+  color: #163625 !important;
+}
+html[data-mode="light"] .text-slate-300,
+html[data-mode="light"] .text-slate-300\/90 {
+  color: #264835 !important;
+}
+html[data-mode="light"] .text-slate-400 {
+  color: #3e604c !important;
+}
+html[data-mode="light"] .text-slate-500 {
+  color: #557562 !important;
+}
+html[data-mode="light"] .bg-black\/45,
+html[data-mode="light"] .bg-black\/40,
+html[data-mode="light"] .bg-black\/50,
+html[data-mode="light"] .bg-black\/55,
+html[data-mode="light"] .bg-black\/35,
+html[data-mode="light"] .bg-black\/20,
+html[data-mode="light"] .bg-black\/60,
+html[data-mode="light"] .bg-black\/65,
+html[data-mode="light"] .bg-black\/70 {
+  background-color: rgba(255, 255, 255, 0.78) !important;
+}
+html[data-mode="light"] .bg-\[\#0b0d12\] {
+  background-color: #f3f9f3 !important;
+}
+html[data-mode="light"] .text-accent-gradient {
+  background: linear-gradient(120deg, #15803d 0%, #065f46 48%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-mode="light"] .bg-accent {
+  color: #ffffff !important;
+}
+html[data-mode="light"] .border-white\/10,
+html[data-mode="light"] .border-white\/12,
+html[data-mode="light"] .border-white\/15,
+html[data-mode="light"] .border-white\/8,
+html[data-mode="light"] .border-white\/5 {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+html[data-mode="light"] .bg-white\/\[0\.04\],
+html[data-mode="light"] .bg-white\/\[0\.03\],
+html[data-mode="light"] .bg-white\/\[0\.025\],
+html[data-mode="light"] .bg-white\/5 {
+  background-color: rgba(15, 23, 42, 0.04) !important;
+}
+html[data-mode="light"] .bg-void {
+  background-color: var(--bg-hex) !important;
+}
+html[data-mode="light"] .bg-black\/35.border-white\/12 {
+  background-color: rgba(255, 255, 255, 0.72) !important;
+}
+html[data-mode="light"] .text-void {
+  color: #ffffff !important;
+}
+html[data-mode="light"] .hover\:text-white:hover {
+  color: #064e3b !important;
+}
+html[data-mode="light"] .bg-accent.text-void,
+html[data-mode="light"] .bg-accent {
+  color: #ffffff !important;
+}
+html[data-mode="light"] .text-accent-gradient {
+  background: linear-gradient(120deg, #15803d 0%, #047857 52%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-mode="light"] #terminal .bg-\[\#040507\]\/85 {
+  background-color: rgba(241, 245, 249, 0.9) !important;
+}
+html[data-mode="light"] .grid-backdrop {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.glass-panel-hover:hover {
+  border-color: rgba(var(--accent-rgb) / 0.4);
+  box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.9), 0 0 40px -12px rgba(var(--accent-rgb) / 0.25);
+}
+
+/* Gradient kinetic heading */
+.text-accent-gradient {
+  background: linear-gradient(120deg, var(--accent-hex) 0%, #ffffff 52%, var(--accent2-hex) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
+}
+
+.grid-backdrop {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 30%, transparent 100%);
+}
+
+@media (pointer: fine) {
+  .custom-cursor-active {
+    cursor: none;
+  }
+  .custom-cursor-active a,
+  .custom-cursor-active button,
+  .custom-cursor-active input,
+  .custom-cursor-active textarea,
+  .custom-cursor-active select {
+    cursor: none;
+  }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+.animate-scanline {
+  animation: scanline 4.5s linear infinite;
+}
