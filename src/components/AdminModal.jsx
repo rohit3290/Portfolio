@@ -344,9 +344,6 @@ export function AdminModal({
                     {authLoading ? 'Verifying...' : 'Unlock Dashboard'}
                   </button>
                 </form>
-                <p className="mt-4 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 font-mono text-[11px] text-slate-400">
-                  Local demo default: <span className="text-accent">admin123</span> (set <code className="text-slate-300">ADMIN_PASSWORD</code> in <code className="text-slate-300">.env</code>)
-                </p>
               </div>
             ) : (
               <>
